@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="郭铭阳周岁生日互动贺卡：逗阳阳、吹蜡烛、抓周、成长之路、找福字、点灯笼、抽好运签。">
+<meta name="description" content="郭铭阳周岁生日亲友互动贺卡：选称呼、送祝福、录语音祝福、签到，逗阳阳、吹蜡烛、抓周、成长之路、小游戏。">
 <link rel="icon" href="data:,">
 <title>郭铭阳 · 周岁快乐</title>
 <style>
@@ -184,12 +184,12 @@ footer .small{margin:.5rem 0 0;font-size:.875rem;color:rgba(255,233,196,.85)}
 @keyframes slam{0%{opacity:0;transform:scale(2.4) rotate(-10deg)}60%{opacity:1;transform:scale(.94) rotate(2deg)}100%{transform:scale(1) rotate(0)}}
 [hidden]{display:none!important}
 /* offline rich content */
-section{scroll-margin-top:7.5rem}
+section{scroll-margin-top:13.2rem}
 .entry.cream{border:1px solid #ecd9b8;background:linear-gradient(180deg,#fffaf0,#fff1d6);box-shadow:0 12px 30px rgba(42,7,5,.4)}
 .entry.cream .t{color:#c62f2f}.entry.cream .d{color:#9a6a52}
 .entry.red{background:linear-gradient(180deg,#d63a2e,#b3231b);box-shadow:0 12px 30px rgba(198,47,47,.45)}
 .entry.red .t{color:#fbd98a}.entry.red .d{color:rgba(255,233,196,.88)}
-.chipnav{position:sticky;top:.6rem;z-index:40;max-width:28rem;margin:1.6rem auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;border:1px solid rgba(242,181,68,.6);background:rgba(95,16,10,.94);border-radius:24px;padding:.45rem;box-shadow:0 14px 34px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+.chipnav{position:sticky;top:3.9rem;z-index:40;max-width:28rem;margin:1.6rem auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;border:1px solid rgba(242,181,68,.6);background:rgba(95,16,10,.94);border-radius:24px;padding:.45rem;box-shadow:0 14px 34px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
 .chipnav button{border-radius:999px;padding:.5rem 0;font-size:1.02rem;color:#fbd98a;transition:all .25s;white-space:nowrap}
 .chipnav button.on{background:linear-gradient(180deg,#fbd98a,#f2b544);color:#6d130c;box-shadow:0 6px 16px rgba(242,181,68,.5)}
 .lb-cap{margin:.8rem 0 0;color:#ffe9c4;font-size:1rem;line-height:1.6}
@@ -262,6 +262,53 @@ section{scroll-margin-top:7.5rem}
 .thanks h3{margin:.7rem 0 0;font-size:1.7rem;color:#c62f2f}
 .thanks p{margin:.7rem 0 0;line-height:1.9;color:#6b4232;font-size:.98rem}
 .thanks-btns{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.3rem}
+
+/* family interaction */
+.identity{max-width:28rem;margin:1.8rem auto 0;border-radius:28px;padding:1.3rem 1.25rem 1.15rem;text-align:center}
+.identity h2{margin:0;font-size:1.55rem;color:#c62f2f}
+.identity .hint{margin:.45rem 0 0;font-size:.9rem;line-height:1.65;color:#9a6a52}
+.id-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:1rem}
+.id-chips button{border:1.5px solid #ecd9b8;background:#fff;color:#8f1d14;border-radius:999px;padding:.5rem 1.05rem;font-size:1.02rem;box-shadow:0 4px 12px rgba(143,29,20,.08);transition:all .2s}
+.id-chips button.on{background:linear-gradient(180deg,#d63a2e,#b3231b);border-color:#f2b544;color:#fbd98a;box-shadow:0 8px 20px rgba(198,47,47,.45)}
+.id-custom{display:flex;gap:.5rem;margin-top:.9rem}
+.id-custom input,.bless-form input[type=text]{flex:1;min-width:0;border:1.5px solid #ecd9b8;border-radius:999px;background:#fff;padding:.65rem 1.1rem;font:inherit;font-size:1rem;color:#4a2418;outline:none}
+.id-custom input:focus,.bless-form input[type=text]:focus,.bless-form textarea:focus{border-color:#f2b544;box-shadow:0 0 0 3px rgba(242,181,68,.25)}
+.id-custom button{flex:0 0 auto}
+.id-greet{margin:.9rem 0 0;font-size:1.05rem;color:#8f1d14;min-height:1.5rem}
+.bless-card{max-width:28rem;margin:1.5rem auto 0;border-radius:28px;padding:1.3rem 1.25rem}
+.bless-card h3{margin:0;font-size:1.35rem;color:#c62f2f}
+.bless-card .sub{margin:.4rem 0 0;font-size:.9rem;line-height:1.65;color:#9a6a52}
+.bless-opts{display:grid;gap:.55rem;margin-top:1rem}
+.bless-opt{text-align:left;border:1.5px solid #ecd9b8;background:#fff;border-radius:18px;padding:.75rem 1rem;font-size:.98rem;line-height:1.65;color:#6b4232;box-shadow:0 4px 12px rgba(143,29,20,.07)}
+.bless-opt.on{border-color:#f2b544;background:#fdf3df;color:#8f1d14;box-shadow:0 8px 20px rgba(242,181,68,.35)}
+.bless-form{margin-top:1rem;display:grid;gap:.65rem}
+.bless-form label{font-size:.92rem;color:#8f1d14}
+.bless-form textarea{width:100%;border:1.5px solid #ecd9b8;border-radius:18px;background:#fff;padding:.8rem 1rem;font:inherit;font-size:1rem;line-height:1.7;color:#4a2418;resize:vertical;min-height:5.2rem;outline:none}
+.bless-actions{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:.2rem}
+.wall{max-width:28rem;margin:1.1rem auto 0;display:grid;gap:.7rem}
+.wall-empty{border:1.5px dashed rgba(242,181,68,.65);border-radius:22px;padding:1.2rem 1.1rem;text-align:center;color:#ffe9c4;font-size:.95rem;line-height:1.75;background:rgba(109,19,12,.45)}
+.bless-item{position:relative;border-radius:22px;padding:1rem 1.15rem .9rem}
+.bless-item .who{display:flex;align-items:center;gap:.6rem}
+.bless-item .avatar{width:2.3rem;height:2.3rem;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#d63a2e,#b3231b);border:2px solid #f2b544;color:#fbd98a;font-size:1.05rem}
+.bless-item .name{font-size:1.08rem;color:#c62f2f}
+.bless-item .time{margin-left:auto;font-size:.78rem;color:#c9a87e;white-space:nowrap}
+.bless-item p{margin:.55rem 0 0;line-height:1.75;font-size:.99rem;color:#6b4232;word-break:break-word}
+.bless-item audio{width:100%;margin-top:.65rem;height:2.6rem}
+.del-btn{margin-top:.55rem;font-size:.82rem;color:#c9a87e;padding:.15rem .4rem;min-height:1.8rem}
+.voice-stage{text-align:center;margin-top:1.1rem}
+.rec-btn{width:6.2rem;height:6.2rem;border-radius:50%;background:linear-gradient(180deg,#d63a2e,#b3231b);border:3px solid #f2b544;color:#fbd98a;font-size:1.15rem;box-shadow:0 16px 36px rgba(198,47,47,.5)}
+.rec-btn.recording{animation:rec-pulse 1s ease-in-out infinite;background:linear-gradient(180deg,#f2b544,#d98f1d);color:#6d130c}
+@keyframes rec-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.voice-status{margin:.8rem 0 0;font-size:.95rem;color:#8f1d14;min-height:1.5rem;line-height:1.6}
+.voice-preview{margin-top:.9rem}
+.voice-preview audio{width:100%;height:2.6rem}
+.checkin-grid{max-width:28rem;margin:1.1rem auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem .6rem}
+.checkin-item{width:4.6rem;text-align:center}
+.checkin-item .disc{width:3.4rem;height:3.4rem;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#d63a2e,#b3231b);border:2px solid #f2b544;color:#fbd98a;font-size:1.35rem;box-shadow:0 10px 22px rgba(0,0,0,.35)}
+.checkin-item .nm{margin-top:.35rem;font-size:.88rem;color:#ffe9c4;word-break:break-word;line-height:1.35}
+.checkin-item .tm{font-size:.72rem;color:rgba(255,233,196,.7)}
+.toast{position:fixed;left:50%;bottom:calc(1.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,1rem);z-index:90;max-width:min(92vw,24rem);background:rgba(95,16,10,.96);border:1px solid rgba(242,181,68,.85);color:#ffe9c4;border-radius:999px;padding:.7rem 1.4rem;font-size:.98rem;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .35s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  html{scroll-behavior:auto}
@@ -313,27 +360,42 @@ section{scroll-margin-top:7.5rem}
 <span class="line" style="background:linear-gradient(270deg,transparent,rgba(242,181,68,.8))"></span>
 </div>
 
+
+<div class="identity card" id="secIdentity">
+<h2 class="font-disp">你是谁呀？先选个称呼</h2>
+<p class="hint">选好称呼，送祝福、录语音、签到时就用它啦</p>
+<div class="id-chips" id="idChips" role="group" aria-label="选择你的称呼"></div>
+<div class="id-custom">
+<input type="text" id="idCustom" maxlength="12" placeholder="或者写你的称呼，如：小姨" aria-label="自定义称呼">
+<button type="button" class="btn-red font-disp" id="idCustomBtn">就叫这个</button>
+</div>
+<p class="id-greet font-disp" id="idGreet" role="status"></p>
+</div>
+
 <div class="entries">
 <button class="entry play" type="button" data-scroll="secYang">
 <span class="t font-disp">阳阳乐园</span>
 <span class="d">逗阳阳 · 吹蜡烛 · 戳气球<br>陪阳阳玩一玩</span>
 </button>
-<button class="entry bless" type="button" data-scroll="secTimeline">
-<span class="t font-disp">成长之路</span>
-<span class="d">阳阳小档案<br>一月到周岁的每一步</span>
+<button class="entry bless" type="button" data-scroll="secBless">
+<span class="t font-disp">送上祝福</span>
+<span class="d">祝福墙 · 语音祝福<br>把心里话留给阳阳</span>
 </button>
 <button class="entry cream" type="button" data-scroll="secZhuazhou">
 <span class="t font-disp">抓周游戏</span>
 <span class="d">抓周寓意 · 找福字<br>点灯笼 · 摇一摇抽签</span>
 </button>
-<button class="entry red" type="button" data-scroll="secQuotes">
-<span class="t font-disp">祝福语录</span>
-<span class="d">句句都是好彩头<br>慢慢读给阳阳听</span>
+<button class="entry red" type="button" data-scroll="secCheckin">
+<span class="t font-disp">亲友签到</span>
+<span class="d">我来啦，签个到<br>看看谁都来陪阳阳啦</span>
 </button>
 </div>
 
 <nav class="chipnav" aria-label="贺卡目录">
 <button type="button" class="font-disp on" data-scroll="secYang" data-nav="secYang">逗阳阳</button>
+<button type="button" class="font-disp" data-scroll="secBless" data-nav="secBless">祝福墙</button>
+<button type="button" class="font-disp" data-scroll="secVoice" data-nav="secVoice">语音祝福</button>
+<button type="button" class="font-disp" data-scroll="secCheckin" data-nav="secCheckin">签到墙</button>
 <button type="button" class="font-disp" data-scroll="secProfile" data-nav="secProfile">小档案</button>
 <button type="button" class="font-disp" data-scroll="secTimeline" data-nav="secTimeline">成长之路</button>
 <button type="button" class="font-disp" data-scroll="secZhuazhou" data-nav="secZhuazhou">抓周</button>
@@ -398,6 +460,61 @@ section{scroll-margin-top:7.5rem}
 <p class="status" id="candleStatus" role="status">蜡烛亮着呢，愿望在心里默念好哦</p>
 <button type="button" id="candleAction" class="btn-red font-disp center-btn" style="padding:.6rem 2rem;font-size:1.1rem">呼——吹蜡烛！</button>
 </div>
+</section>
+
+
+<section aria-label="亲友祝福墙" id="secBless">
+<div class="sec-title"><div class="row"><span class="rule"></span><span class="diamond"></span><h2 class="font-disp">亲友祝福墙</h2><span class="diamond"></span><span class="rule"></span></div>
+<p>挑一句现成的，或者自己改一改，送给阳阳</p></div>
+<div class="bless-card card">
+<h3 class="font-disp">挑一句祝福</h3>
+<p class="sub">点一句就会填到下面，还能自己改字；不喜欢就换一批</p>
+<div class="bless-opts" id="blessOpts"></div>
+<div class="bless-actions" style="margin-top:.8rem">
+<button type="button" class="btn-outline" id="blessShuffle" style="margin-top:0">换一批祝福</button>
+</div>
+<div class="bless-form">
+<label class="font-disp" for="blessWho">你的称呼</label>
+<input type="text" id="blessWho" maxlength="12" placeholder="先在上面选称呼，或直接写在这里">
+<label class="font-disp" for="blessText">你的祝福（可以改）</label>
+<textarea id="blessText" maxlength="200" placeholder="写一句送给阳阳的话吧"></textarea>
+<div class="bless-actions">
+<button type="button" class="btn-gold font-disp" id="blessSend" style="padding:.65rem 2.2rem;font-size:1.15rem">送上祝福</button>
+</div>
+</div>
+</div>
+<div class="wall" id="blessWall" aria-live="polite"></div>
+</section>
+
+<section aria-label="语音祝福" id="secVoice">
+<div class="sec-title"><div class="row"><span class="rule"></span><span class="diamond"></span><h2 class="font-disp">语音祝福</h2><span class="diamond"></span><span class="rule"></span></div>
+<p>亲口对阳阳说一句生日快乐，长大给他听</p></div>
+<div class="bless-card card">
+<h3 class="font-disp">录一句给阳阳</h3>
+<p class="sub">点红色按钮开始录，最长 30 秒；录完先听一遍，满意再送出。录音会保存在这台手机里。</p>
+<div class="voice-stage">
+<button type="button" class="rec-btn font-disp" id="recBtn" aria-pressed="false">开始录音</button>
+<p class="voice-status" id="voiceStatus" role="status">准备好就点按钮，对着手机说吧</p>
+<div class="voice-preview" id="voicePreview" hidden>
+<audio id="voiceAudio" controls preload="metadata"></audio>
+<div class="bless-actions" style="margin-top:.8rem">
+<button type="button" class="btn-gold font-disp" id="voiceSend" style="padding:.6rem 2rem;font-size:1.1rem">送出语音祝福</button>
+<button type="button" class="btn-outline" id="voiceRedo" style="margin-top:0">重录</button>
+</div>
+</div>
+</div>
+</div>
+<div class="wall" id="voiceWall" aria-live="polite"></div>
+</section>
+
+<section aria-label="亲友签到墙" id="secCheckin">
+<div class="sec-title"><div class="row"><span class="rule"></span><span class="diamond"></span><h2 class="font-disp">亲友签到墙</h2><span class="diamond"></span><span class="rule"></span></div>
+<p id="checkinSub">来陪阳阳过周岁的，都在这里留个名</p></div>
+<div style="text-align:center;margin-top:1.4rem">
+<button type="button" class="btn-gold font-disp" id="checkinBtn" style="padding:.75rem 2.4rem;font-size:1.25rem">我来啦 · 签到</button>
+</div>
+<div class="checkin-grid" id="checkinGrid" aria-live="polite"></div>
+<p class="balloon-status" id="checkinEmpty">还没有人签到，你来做第一个吧</p>
 </section>
 
 <section aria-label="阳阳小档案" id="secProfile">
@@ -525,7 +642,8 @@ section{scroll-margin-top:7.5rem}
 愿这份喜气也分你一份：健康平安，笑口常开，<br>
 往后的日子，像阳阳一样向阳而生。</p>
 <div class="thanks-btns">
-<button type="button" class="btn-red font-disp" data-scroll="secYang">再逗逗阳阳</button>
+<button type="button" class="btn-red font-disp" data-scroll="secBless">给阳阳送祝福</button>
+<button type="button" class="btn-outline" data-scroll="secYang" style="margin-top:0">再逗逗阳阳</button>
 <button type="button" class="btn-gold font-disp" data-scroll="secGames" style="padding:.45rem 1.6rem;font-size:1.05rem">再抽支好运签</button>
 <button type="button" class="btn-outline" data-scroll="top" style="margin-top:0">回到顶部</button>
 </div>
@@ -543,6 +661,8 @@ section{scroll-margin-top:7.5rem}
 </footer>
 </main>
 </div>
+
+<div class="toast font-disp" id="toast" role="status"></div>
 
 <!-- lightbox -->
 <div class="overlay" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="阳阳成长相册大图">
@@ -1022,7 +1142,7 @@ if(!en.isIntersecting)return;
 $$("[data-nav]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-nav")===en.target.id)});
 });
 },{rootMargin:"-38% 0px -52% 0px"});
-["secYang","secProfile","secTimeline","secZhuazhou","secGames","secQuotes"].forEach(function(id){
+["secYang","secBless","secVoice","secCheckin","secProfile","secTimeline","secZhuazhou","secGames","secQuotes"].forEach(function(id){
 var el=document.getElementById(id);if(el)spy.observe(el);
 });
 /* timeline reveal */
@@ -1208,6 +1328,261 @@ if(r.top<window.innerHeight&&r.bottom>0){lastShakeAt=now;drawFortune()}
 lastAcc={x:a.x,y:a.y,z:a.z};
 });
 }
+
+/* ---------- family interaction: identity, blessing wall, voice, check-in ---------- */
+var store={
+get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+};
+var toastTimer=null;
+function toast(msg){
+var t=$("#toast");t.textContent=msg;t.classList.add("show");
+clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600);
+}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmtTime(ts){
+var d=new Date(ts),now=new Date();
+var hm=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+if(d.toDateString()===now.toDateString())return "今天 "+hm;
+return (d.getMonth()+1)+"月"+d.getDate()+"日 "+hm;
+}
+var IDENTITIES=["爸爸","妈妈","爷爷","奶奶","外公","外婆","伯伯","叔叔","姑姑","舅舅","姨妈","哥哥","姐姐","亲友"];
+var identity=store.get("yangyang_identity_v1","");
+function reflectIdentity(greet){
+$$("#idChips button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-id")===identity)});
+if(identity){
+$("#idGreet").textContent=greet||("你好呀，"+identity+"！阳阳看到你可开心啦");
+if(!$("#blessWho").value||$("#blessWho").dataset.auto==="1"){$("#blessWho").value=identity;$("#blessWho").dataset.auto="1"}
+}else{
+$("#idGreet").textContent="选一个称呼，阳阳就知道是谁来啦";
+}
+}
+function setIdentity(name){
+name=String(name||"").trim().slice(0,12);
+if(!name){toast("先选一个称呼，或者写下你的称呼");return}
+identity=name;store.set("yangyang_identity_v1",identity);
+$("#blessWho").value=identity;$("#blessWho").dataset.auto="1";
+reflectIdentity();blip("wave",3);launchFireworks(.6);
+toast("好啦，你是阳阳的"+identity);
+}
+IDENTITIES.forEach(function(name){
+var b=document.createElement("button");b.type="button";b.className="font-disp";
+b.textContent=name;b.setAttribute("data-id",name);
+b.setAttribute("aria-label","我的称呼是"+name);
+b.addEventListener("click",function(){setIdentity(name)});
+$("#idChips").appendChild(b);
+});
+$("#idCustomBtn").addEventListener("click",function(){setIdentity($("#idCustom").value);$("#idCustom").value=""});
+$("#idCustom").addEventListener("keydown",function(e){if(e.key==="Enter"){$("#idCustomBtn").click()}});
+$("#blessWho").addEventListener("input",function(){$("#blessWho").dataset.auto=""});
+reflectIdentity(identity?("欢迎回来，"+identity+"！阳阳等你好久啦"):null);
+function currentWho(){
+var who=$("#blessWho").value.trim()||identity;
+if(who&&who!==identity){identity=who;store.set("yangyang_identity_v1",identity);reflectIdentity()}
+return who;
+}
+function requireWho(scrollTarget){
+var who=currentWho();
+if(!who){
+toast("先选个称呼，阳阳才知道是谁送的哦");
+goTo(scrollTarget||"secIdentity");
+return "";
+}
+return who;
+}
+
+/* blessing wall */
+var BLESS_POOL=[
+"阳阳宝贝周岁快乐！愿你健康平安，笑口常开，一生向阳而生。",
+"小太阳满一岁啦！愿你吃得香、睡得甜、长得壮，天天都有小惊喜。",
+"愿铭阳岁岁平安，年年欢喜，眼里有光，心中有爱。",
+"周岁快乐！愿你聪明伶俐，活泼可爱，被全世界温柔以待。",
+"一岁一礼，一寸欢喜。愿阳阳茁壮成长，福气满满。",
+"愿你无忧无虑地长大，摔倒了也不怕，永远有家人张开怀抱。",
+"阳阳，愿你像小太阳一样，走到哪里，哪里就亮堂堂、暖洋洋。",
+"祝小寿星身体棒棒、胃口好好，个子蹭蹭往上长！",
+"愿铭阳平安喜乐，万事顺遂，一生被爱包围。",
+"周岁大吉！愿你抓周抓个好彩头，前程似锦，未来可期。",
+"愿你眼里有星辰大海，脚下有康庄大道，勇敢去探索世界。",
+"小宝贝，生日快乐！愿你的每一天都像今天一样热闹又幸福。",
+"阳阳一岁啦，愿你福星高照，好运连连，笑声天天在家里回荡。",
+"愿铭阳聪明伶俐、勇敢果决，长大闯出一片属于自己的天地。",
+"祝阳阳无病无灾，福寿绵长，一生健康、幸福、被爱。",
+"一岁的阳阳，愿你慢慢长大，不慌不忙，把日子过得有滋有味。",
+"愿你出门遇贵人，在家有福气，处处有人疼，事事都顺心。",
+"阳阳生日快乐！愿你像小树苗一样茁壮成长，枝繁叶茂，向阳而生。"];
+var blessings=store.get("yangyang_blessings_v1",[]);
+if(!Array.isArray(blessings))blessings=[];
+function renderBlessings(){
+var wall=$("#blessWall");wall.innerHTML="";
+if(!blessings.length){
+wall.innerHTML='<div class="wall-empty">祝福墙还空着呢<br>第一句祝福，就由你来送给阳阳吧</div>';
+return;
+}
+blessings.slice().reverse().forEach(function(item){
+var d=document.createElement("article");d.className="bless-item card pop";
+d.innerHTML='<div class="who"><span class="avatar font-disp">'+esc(String(item.who||"亲").charAt(0))+'</span><span class="name font-disp">'+esc(item.who)+'</span><span class="time">'+esc(fmtTime(item.time))+'</span></div><p>'+esc(item.text)+'</p><button type="button" class="del-btn" aria-label="删掉这条祝福">删掉这条</button>';
+d.querySelector(".del-btn").addEventListener("click",function(){
+blessings=blessings.filter(function(x){return x.id!==item.id});
+store.set("yangyang_blessings_v1",blessings);renderBlessings();toast("这条祝福删掉啦");
+});
+wall.appendChild(d);
+});
+}
+function shuffleBlessOpts(){
+var pool=BLESS_POOL.slice(),opts=[];
+for(var i=0;i<3&&pool.length;i++)opts.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+var box=$("#blessOpts");box.innerHTML="";
+opts.forEach(function(text){
+var b=document.createElement("button");b.type="button";b.className="bless-opt";
+b.textContent=text;b.setAttribute("aria-label","选这句祝福："+text);
+b.addEventListener("click",function(){
+$$("#blessOpts .bless-opt").forEach(function(x){x.classList.toggle("on",x===b)});
+$("#blessText").value=text;blip("pat",3);
+});
+box.appendChild(b);
+});
+}
+$("#blessShuffle").addEventListener("click",function(){shuffleBlessOpts();blip("wave",2)});
+shuffleBlessOpts();
+$("#blessText").value=BLESS_POOL[Math.floor(Math.random()*BLESS_POOL.length)];
+renderBlessings();
+$("#blessSend").addEventListener("click",function(){
+var who=requireWho("secIdentity");if(!who)return;
+var text=$("#blessText").value.trim();
+if(!text){toast("写一句祝福再送出吧，或者挑一句现成的");$("#blessText").focus();return}
+blessings.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),who:who,text:text,time:Date.now()});
+if(!store.set("yangyang_blessings_v1",blessings))toast("这台手机存不下啦，但祝福已经送到墙上");
+renderBlessings();celebrate(1.4);blip("jump",5);
+toast(who+"的祝福送到啦，阳阳收到啦");
+shuffleBlessOpts();
+$("#blessText").value=BLESS_POOL[Math.floor(Math.random()*BLESS_POOL.length)];
+setTimeout(function(){$("#blessWall").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"})},350);
+});
+
+/* voice blessings */
+var voices=store.get("yangyang_voices_v1",[]);
+if(!Array.isArray(voices))voices=[];
+function renderVoices(){
+var wall=$("#voiceWall");wall.innerHTML="";
+if(!voices.length){
+wall.innerHTML='<div class="wall-empty">还没有语音祝福<br>亲口说一句「阳阳生日快乐」吧</div>';
+return;
+}
+voices.slice().reverse().forEach(function(item){
+var d=document.createElement("article");d.className="bless-item card pop";
+d.innerHTML='<div class="who"><span class="avatar font-disp">'+esc(String(item.who||"亲").charAt(0))+'</span><span class="name font-disp">'+esc(item.who)+'的语音祝福</span><span class="time">'+esc(fmtTime(item.time))+'</span></div><audio controls preload="metadata" aria-label="'+esc(item.who)+'的语音祝福"></audio><button type="button" class="del-btn" aria-label="删掉这条语音祝福">删掉这条</button>';
+d.querySelector("audio").src=item.data;
+d.querySelector(".del-btn").addEventListener("click",function(){
+voices=voices.filter(function(x){return x.id!==item.id});
+store.set("yangyang_voices_v1",voices);renderVoices();toast("这条语音删掉啦");
+});
+wall.appendChild(d);
+});
+}
+renderVoices();
+var recorder=null,recChunks=[],recStream=null,recTimer=null,recStarted=0,pendingVoice=null;
+function setVoiceStatus(msg){$("#voiceStatus").textContent=msg}
+function stopRecTracks(){if(recStream){recStream.getTracks().forEach(function(t){t.stop()});recStream=null}}
+$("#recBtn").addEventListener("click",function(){
+if(recorder&&recorder.state==="recording"){recorder.stop();return}
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){
+setVoiceStatus("这个浏览器录不了音，换个浏览器打开，或者去上面祝福墙写一句吧");
+toast("这里录不了音，可以写文字祝福");
+return;
+}
+setVoiceStatus("正在打开麦克风，弹出提示时点「允许」哦");
+navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+recStream=stream;recChunks=[];pendingVoice=null;
+$("#voicePreview").hidden=true;
+var mime="";
+["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg"].forEach(function(m){
+if(!mime&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))mime=m;
+});
+try{recorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream)}
+catch(e){recorder=new MediaRecorder(stream)}
+recorder.addEventListener("dataavailable",function(e){if(e.data&&e.data.size)recChunks.push(e.data)});
+recorder.addEventListener("stop",function(){
+clearInterval(recTimer);stopRecTracks();
+var btn=$("#recBtn");btn.textContent="开始录音";btn.classList.remove("recording");btn.setAttribute("aria-pressed","false");
+var blob=new Blob(recChunks,{type:recorder.mimeType||mime||"audio/webm"});
+if(!blob.size){setVoiceStatus("没录到声音，再试一次，离手机近一点说");return}
+var reader=new FileReader();
+reader.onload=function(){
+pendingVoice={data:String(reader.result),dur:Math.max(1,Math.round((Date.now()-recStarted)/1000))};
+$("#voiceAudio").src=pendingVoice.data;
+$("#voicePreview").hidden=false;
+setVoiceStatus("录好啦，先听一遍，满意就点「送出语音祝福」");
+};
+reader.readAsDataURL(blob);
+});
+recorder.start();recStarted=Date.now();
+var btn=$("#recBtn");btn.textContent="录完了 · 点我停";btn.classList.add("recording");btn.setAttribute("aria-pressed","true");
+setVoiceStatus("正在录音…说吧：阳阳，生日快乐！（0 秒）");
+clearInterval(recTimer);
+recTimer=setInterval(function(){
+var secs=Math.round((Date.now()-recStarted)/1000);
+if(secs>=30){if(recorder&&recorder.state==="recording")recorder.stop();return}
+setVoiceStatus("正在录音…说吧：阳阳，生日快乐！（"+secs+" 秒）");
+},500);
+}).catch(function(){
+stopRecTracks();
+setVoiceStatus("麦克风没打开。检查一下浏览器有没有允许录音，或者去祝福墙写一句吧");
+toast("麦克风没打开，可以写文字祝福");
+});
+});
+$("#voiceRedo").addEventListener("click",function(){
+pendingVoice=null;$("#voicePreview").hidden=true;$("#voiceAudio").removeAttribute("src");
+setVoiceStatus("好，重新录，准备好就点红色按钮");
+});
+$("#voiceSend").addEventListener("click",function(){
+if(!pendingVoice){toast("先录一句再送出吧");return}
+var who=requireWho("secIdentity");if(!who)return;
+var item={id:Date.now()+"-"+Math.random().toString(36).slice(2,7),who:who,time:Date.now(),dur:pendingVoice.dur,data:pendingVoice.data};
+voices.push(item);
+if(!store.set("yangyang_voices_v1",voices)){
+voices.pop();
+setVoiceStatus("这条录音太长，这台手机存不下啦。删掉一条旧语音，或者录短一点再送");
+toast("录音存不下，录短一点试试");
+return;
+}
+pendingVoice=null;$("#voicePreview").hidden=true;
+setVoiceStatus("送出啦！"+who+"的声音留在阳阳的贺卡里啦");
+renderVoices();celebrate(1.4);blip("jump",5);
+toast(who+"的语音祝福送到啦");
+setTimeout(function(){$("#voiceWall").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"})},350);
+});
+
+/* check-in wall */
+var checkins=store.get("yangyang_checkins_v1",[]);
+if(!Array.isArray(checkins))checkins=[];
+function renderCheckins(){
+var grid=$("#checkinGrid");grid.innerHTML="";
+checkins.forEach(function(item){
+var d=document.createElement("div");d.className="checkin-item pop";
+d.innerHTML='<div class="disc font-disp">'+esc(String(item.who||"亲").charAt(0))+'</div><div class="nm font-disp">'+esc(item.who)+'</div><div class="tm">'+esc(fmtTime(item.time))+'</div>';
+grid.appendChild(d);
+});
+$("#checkinEmpty").hidden=checkins.length>0;
+$("#checkinSub").textContent=checkins.length?("已经有 "+checkins.length+" 位亲友来陪阳阳过周岁啦"):"来陪阳阳过周岁的，都在这里留个名";
+}
+renderCheckins();
+$("#checkinBtn").addEventListener("click",function(){
+var who=requireWho("secIdentity");if(!who)return;
+var existing=null;
+checkins.forEach(function(x){if(x.who===who)existing=x});
+if(existing){
+existing.time=Date.now();
+store.set("yangyang_checkins_v1",checkins);renderCheckins();
+toast(who+"已经签到啦，阳阳记得你");
+launchFireworks(.7);return;
+}
+checkins.push({who:who,time:Date.now()});
+store.set("yangyang_checkins_v1",checkins);renderCheckins();
+celebrate(1.3);blip("jump",5);
+toast("签到成功！欢迎"+who+"来陪阳阳过周岁");
+});
+
 document.addEventListener("keydown",function(e){
 if(e.key!=="Escape")return;
 ["#lightbox","#zzReveal"].forEach(function(sel){$(sel).hidden=true});
