@@ -40,8 +40,9 @@ main{position:relative;max-width:36rem;margin:0 auto;padding:0 1rem 4.5rem}
 .seal{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#d63a2e,#b3231b);color:#fff6e5;border-radius:.55rem;box-shadow:inset 0 0 0 2px rgba(255,246,229,.35),0 6px 16px rgba(0,0,0,.35)}
 .card{background:linear-gradient(180deg,#fffaf0,#fff1d6);color:#4a2418;border:1px solid #ecd9b8;box-shadow:0 10px 28px rgba(42,7,5,.38)}
 /* hero */
-.hero{padding-top:5rem;text-align:center;position:relative;z-index:2}
-.date-pill{display:inline-block;border:1px solid rgba(242,181,68,.7);background:rgba(109,19,12,.55);border-radius:999px;padding:.4rem 1.25rem;font-size:.875rem;letter-spacing:.3em;color:#fbd98a}
+.hero{padding-top:calc(5.6rem + env(safe-area-inset-top,0px));text-align:center;position:relative;z-index:2}
+.date-pill{display:inline-block;max-width:calc(100vw - 2rem);white-space:nowrap;border:1px solid rgba(242,181,68,.7);background:rgba(109,19,12,.55);border-radius:999px;padding:.4rem 1.25rem;font-size:.875rem;letter-spacing:.3em;text-indent:.3em;color:#fbd98a}
+@media(max-width:639px){.date-pill{font-size:.82rem;letter-spacing:.14em;text-indent:.14em;padding:.42rem .95rem}}
 .hero h1{margin:.8rem 0 0;font-size:4.6rem;line-height:1.15;font-weight:700;filter:drop-shadow(0 3px 10px rgba(0,0,0,.35))}
 @media(min-width:640px){.hero h1{font-size:5.5rem}}
 .hero .sub{margin:.4rem 0 0;font-size:1.85rem}
@@ -323,7 +324,7 @@ section{scroll-margin-top:4.6rem}
 <span class="disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18.5V6l10-2v11.5" stroke="#fff6e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18.5" r="2.5" fill="#fff6e5"/><circle cx="16.5" cy="15.5" r="2.5" fill="#fff6e5"/></svg></span>
 <span class="font-disp" id="musicLabel">开音乐</span>
 </button>
-<audio id="music" loop preload="none"></audio>
+<audio id="music" loop preload="auto"></audio>
 
 <main>
 <header class="hero rise" id="top">
@@ -780,8 +781,8 @@ box.appendChild(el);
 }}
 function celebrate(power){launchFireworks(power||1);confetti(power||1)}
 
-/* ---------- music ---------- */
-var music=$("#music"),musicBtn=$("#musicBtn"),musicLabel=$("#musicLabel"),musicWanted=false,musicTouched=false;
+/* ---------- music: starts on the first touch anywhere, toggle at top right ---------- */
+var music=$("#music"),musicBtn=$("#musicBtn"),musicLabel=$("#musicLabel"),musicUserOff=false;
 function reflectMusic(){
 var playing=!music.paused;
 musicBtn.classList.toggle("playing",playing);
@@ -790,22 +791,37 @@ musicBtn.setAttribute("aria-label",playing?"关闭生日快乐背景音乐":"打
 musicLabel.textContent=playing?"关音乐":"开音乐";
 }
 music.addEventListener("play",reflectMusic);
+music.addEventListener("playing",reflectMusic);
 music.addEventListener("pause",reflectMusic);
-function ensureMusicSrc(){if(!music.getAttribute("src"))music.src=window.__IMG.music}
-function tryMusic(){if(musicWanted)return;musicWanted=true;ensureMusicSrc();var p=music.play();if(p&&p.catch)p.catch(function(){musicWanted=false;reflectMusic()})}
+/* load the song up front so the first tap can play it instantly */
+if(window.__IMG&&window.__IMG.music&&!music.getAttribute("src"))music.src=window.__IMG.music;
+function playMusic(){
+if(!music.paused)return;
+if(!music.getAttribute("src")&&window.__IMG)music.src=window.__IMG.music;
+var p=music.play();
+if(p&&p.catch)p.catch(reflectMusic);
+reflectMusic();
+}
 musicBtn.addEventListener("click",function(){
-musicTouched=true;
-if(music.paused){musicWanted=true;ensureMusicSrc();var p=music.play();if(p&&p.catch)p.catch(reflectMusic)}
-else{musicWanted=false;music.pause()}
+if(music.paused){musicUserOff=false;playMusic()}
+else{musicUserOff=true;music.pause();reflectMusic()}
 });
+/* Play synchronously inside the gesture itself: deferring play() past the
+   tap (setTimeout) is blocked by WeChat / iOS webviews. Keep listening
+   until it is actually playing, so a blocked first attempt retries on the
+   next touch; once the visitor switches music off, never restart it. */
+function musicFirstTouch(e){
+if(musicUserOff||!music.paused)return;
+if(e.target&&musicBtn.contains(e.target))return;
+playMusic();
+}
+document.addEventListener("pointerdown",musicFirstTouch);
+document.addEventListener("touchstart",musicFirstTouch,{passive:true});
+document.addEventListener("click",musicFirstTouch);
+document.addEventListener("keydown",musicFirstTouch);
 
 /* ---------- welcome: card opens straight to the homepage ---------- */
 setTimeout(function(){celebrate(1.2)},850);
-document.addEventListener("click",function firstTap(e){
-if(musicBtn.contains(e.target))return;
-document.removeEventListener("click",firstTap);
-if(!musicTouched)setTimeout(tryMusic,400);
-});
 
 /* ---------- growth album: 13 photos, lazy ---------- */
 var CAPTIONS=["小太阳的笑，藏都藏不住","这一年，慢慢长大","眼睛亮亮的，看什么都新鲜","被全家人捧在手心里","小手小脚，力气越来越大","笑起来，整个屋子都亮了","好奇宝宝，满屋子探险","吃得香，长得壮","扶着站起来啦，真棒","咿咿呀呀，话越来越多","小脚丫跃跃欲试","一岁啦，新的旅程开始啦","愿铭阳岁岁平安，年年欢喜"];
@@ -822,16 +838,17 @@ albumView.insertBefore(img,albumView.firstChild);
 photoImgs.push(img);
 var dot=document.createElement("button");dot.type="button";
 dot.setAttribute("aria-label","看第 "+(i+1)+" 张照片");dot.innerHTML="<span></span>";
-dot.addEventListener("click",function(){showPhoto(i)});
+dot.addEventListener("click",function(){showPhoto(i,true)});
 albumDots.push(dot);$("#albumDots").appendChild(dot);
 });
 function mountPhoto(i){
 i=((i%PHOTOS.length)+PHOTOS.length)%PHOTOS.length;
 if(!mounted[i]){mounted[i]=true;photoImgs[i].src=PHOTOS[i]}
 }
-var albumTimer=null,albumVisible=true,pruneTimer=null;
+var albumTimer=null,albumVisible=true,albumPaused=false,pruneTimer=null;
 var albumCountEl=$("#albumCount"),albumCapEl=$("#albumCap"),albumProgEl=$("#albumProgress"),lightboxEl=$("#lightbox");
-function showPhoto(i,restart){
+/* manual=true (arrows, dots, swipe, lightbox nav) stops the auto-play */
+function showPhoto(i,manual){
 photoIndex=((i%PHOTOS.length)+PHOTOS.length)%PHOTOS.length;
 mountPhoto(photoIndex);
 photoImgs.forEach(function(img,j){
@@ -843,7 +860,7 @@ albumCountEl.textContent=(photoIndex+1)+" / "+PHOTOS.length;
 albumCapEl.textContent=CAPTIONS[photoIndex];
 albumProgEl.style.transform="scaleX("+((photoIndex+1)/PHOTOS.length)+")";
 if(!lightboxEl.hidden)syncLightbox();
-if(restart!==false)restartAlbum();
+if(manual){albumPaused=true;clearInterval(albumTimer);albumTimer=null}
 preloadNextPhoto();
 clearTimeout(pruneTimer);
 pruneTimer=setTimeout(function(){
@@ -861,21 +878,21 @@ if(window.requestIdleCallback)requestIdleCallback(go,{timeout:3000});
 else setTimeout(go,1800);
 }
 function restartAlbum(){
-clearInterval(albumTimer);
-if(reduced)return;
+clearInterval(albumTimer);albumTimer=null;
+if(reduced||albumPaused)return;
 albumTimer=setInterval(function(){
 if(document.hidden||!albumVisible||!lightboxEl.hidden)return;
-showPhoto(photoIndex+1,false);
-},4500);
+showPhoto(photoIndex+1);
+},5000);
 }
-$("#albumPrev").addEventListener("click",function(e){e.stopPropagation();showPhoto(photoIndex-1)});
-$("#albumNext").addEventListener("click",function(e){e.stopPropagation();showPhoto(photoIndex+1)});
+$("#albumPrev").addEventListener("click",function(e){e.stopPropagation();showPhoto(photoIndex-1,true)});
+$("#albumNext").addEventListener("click",function(e){e.stopPropagation();showPhoto(photoIndex+1,true)});
 var touchX=null,swiped=false;
 albumView.addEventListener("touchstart",function(e){touchX=e.touches[0].clientX;swiped=false},{passive:true});
 albumView.addEventListener("touchend",function(e){
 if(touchX===null)return;
 var dx=e.changedTouches[0].clientX-touchX;touchX=null;
-if(Math.abs(dx)>42){swiped=true;showPhoto(photoIndex+(dx<0?1:-1))}
+if(Math.abs(dx)>42){swiped=true;showPhoto(photoIndex+(dx<0?1:-1),true)}
 },{passive:true});
 albumView.addEventListener("click",function(){
 if(swiped){swiped=false;return}
@@ -889,11 +906,13 @@ $("#lbCount").textContent=(photoIndex+1)+" / "+PHOTOS.length;
 $("#lbCap").textContent=CAPTIONS[photoIndex];
 }
 function openLightbox(){syncLightbox();$("#lightbox").hidden=false}
-$("#lbClose").addEventListener("click",function(){$("#lightbox").hidden=true});
-$("#lbPrev").addEventListener("click",function(){showPhoto(photoIndex-1)});
-$("#lbNext").addEventListener("click",function(){showPhoto(photoIndex+1)});
-$("#lightbox").addEventListener("click",function(e){if(e.target===this)this.hidden=true});
+function closeLightbox(){$("#lightbox").hidden=true;restartAlbum()}
+$("#lbClose").addEventListener("click",closeLightbox);
+$("#lbPrev").addEventListener("click",function(){showPhoto(photoIndex-1,true)});
+$("#lbNext").addEventListener("click",function(){showPhoto(photoIndex+1,true)});
+$("#lightbox").addEventListener("click",function(e){if(e.target===this)closeLightbox()});
 showPhoto(0);
+restartAlbum();
 
 /* ---------- cartoon Yangyang ---------- */
 var POSE_FOR={pat:"shy",cheek:"shy",nose:"shy",giggle:"laugh",wave:"wave",jump:"jump",drag:"jump"};
