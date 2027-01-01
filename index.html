@@ -178,6 +178,7 @@
 </div>
 </div>
 </div>
+<p class="balloon-status" id="cloudStatus" role="status">正在同步亲友祝福…</p>
 <div class="wall" id="blessWall" aria-live="polite"></div>
 </section>
 
@@ -186,7 +187,7 @@
 <p>亲口对阳阳说一句生日快乐，长大给他听</p></div>
 <div class="bless-card card">
 <h3 class="font-disp">录一句给阳阳</h3>
-<p class="sub">点红色按钮开始录，最长 30 秒；录完先听一遍，满意再送出。录音会保存在这台手机里。</p>
+<p class="sub">点红色按钮开始录，最长 60 秒；录完先听一遍，满意再送出。送出后，亲友都能在下面的语音墙听到。</p>
 <div class="voice-stage">
 <button type="button" class="rec-btn font-disp" id="recBtn" aria-pressed="false">开始录音</button>
 <p class="voice-status" id="voiceStatus" role="status">准备好就点按钮，对着手机说吧</p>
@@ -353,7 +354,7 @@
 </div>
 <p class="big font-disp" style="margin-top:1.4rem">愿铭阳岁岁平安，年年欢喜</p>
 <p class="small">向阳而生 · —— 爱你的家人 · 2027 年 1 月 1 日</p>
-<p class="small" style="opacity:.5;font-size:.7rem;letter-spacing:.1em">v20270101-final</p>
+<p class="small" style="opacity:.5;font-size:.7rem;letter-spacing:.1em">v20270101-cloud</p>
 <button type="button" class="btn-ghost font-disp" id="clearDataBtn" style="margin-top:1.4rem" aria-label="清理本机填写的称呼、祝福、语音和签到数据">清理填写数据</button>
 </footer>
 </main>
@@ -1387,15 +1388,19 @@ var blessings=store.get("yangyang_blessings_v1",[]);
 if(!Array.isArray(blessings))blessings=[];
 function renderBlessings(){
 var wall=$("#blessWall");wall.innerHTML="";
-if(!blessings.length){
+var list=mergedBlessings();
+if(!list.length){
 wall.innerHTML='<div class="wall-empty">祝福墙还空着呢<br>第一句祝福，就由你来送给阳阳吧</div>';
 return;
 }
-blessings.slice().reverse().forEach(function(item){
+list.forEach(function(item){
 var d=document.createElement("article");d.className="bless-item card pop";
-d.innerHTML='<div class="who"><span class="avatar font-disp">'+esc(String(item.who||"亲").charAt(0))+'</span><span class="name font-disp">'+esc(item.who)+'</span><span class="time">'+esc(fmtTime(item.time))+'</span></div><p>'+esc(item.text)+'</p><button type="button" class="del-btn" aria-label="删掉这条祝福">删掉这条</button>';
-d.querySelector(".del-btn").addEventListener("click",function(){
-blessings=blessings.filter(function(x){return x.id!==item.id});
+var html='<div class="who"><span class="avatar font-disp">'+esc(String(item.who||"亲").charAt(0))+'</span><span class="name font-disp">'+esc(item.who)+'</span><span class="time">'+esc(fmtTime(item.time))+(item.pending?" · 待同步":"")+'</span></div><p>'+esc(item.text)+'</p>';
+if(item.localId)html+='<button type="button" class="del-btn" aria-label="删掉这条祝福">删掉这条</button>';
+d.innerHTML=html;
+var del=d.querySelector(".del-btn");
+if(del)del.addEventListener("click",function(){
+blessings=blessings.filter(function(x){return x.id!==item.localId});
 store.set("yangyang_blessings_v1",blessings);renderBlessings();toast("这条祝福删掉啦");
 });
 wall.appendChild(d);
@@ -1423,10 +1428,12 @@ $("#blessSend").addEventListener("click",function(){
 var who=requireWho("secIdentity");if(!who)return;
 var text=$("#blessText").value.trim();
 if(!text){toast("写一句祝福再送出吧，或者挑一句现成的");$("#blessText").focus();return}
-blessings.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),who:who,text:text,time:Date.now()});
-if(!store.set("yangyang_blessings_v1",blessings))toast("这台手机存不下啦，但祝福已经送到墙上");
+var blessItem={id:Date.now()+"-"+Math.random().toString(36).slice(2,7),who:who,text:text,time:Date.now(),synced:false};
+blessings.push(blessItem);
+store.set("yangyang_blessings_v1",blessings);
 renderBlessings();celebrate(1.4);blip("jump",5);
 toast(who+"的祝福送到啦，阳阳收到啦");
+cloudPostBlessing(blessItem,false);
 shuffleBlessOpts();
 $("#blessText").value=BLESS_POOL[Math.floor(Math.random()*BLESS_POOL.length)];
 setTimeout(function(){scrollToEl($("#blessWall"))},350);
@@ -1437,16 +1444,20 @@ var voices=store.get("yangyang_voices_v1",[]);
 if(!Array.isArray(voices))voices=[];
 function renderVoices(){
 var wall=$("#voiceWall");wall.innerHTML="";
-if(!voices.length){
+var list=mergedVoices();
+if(!list.length){
 wall.innerHTML='<div class="wall-empty">还没有语音祝福<br>亲口说一句「阳阳生日快乐」吧</div>';
 return;
 }
-voices.slice().reverse().forEach(function(item){
+list.forEach(function(item){
 var d=document.createElement("article");d.className="bless-item card pop";
-d.innerHTML='<div class="who"><span class="avatar font-disp">'+esc(String(item.who||"亲").charAt(0))+'</span><span class="name font-disp">'+esc(item.who)+'的语音祝福</span><span class="time">'+esc(fmtTime(item.time))+'</span></div><audio controls preload="none" aria-label="'+esc(item.who)+'的语音祝福"></audio><button type="button" class="del-btn" aria-label="删掉这条语音祝福">删掉这条</button>';
+var html='<div class="who"><span class="avatar font-disp">'+esc(String(item.who||"亲").charAt(0))+'</span><span class="name font-disp">'+esc(item.who)+'的语音祝福</span><span class="time">'+esc(fmtTime(item.time))+(item.pending?" · 待同步":"")+'</span></div><audio controls preload="none" aria-label="'+esc(item.who)+'的语音祝福"></audio>';
+if(item.localId)html+='<button type="button" class="del-btn" aria-label="删掉这条语音祝福">删掉这条</button>';
+d.innerHTML=html;
 d.querySelector("audio").src=item.data;
-d.querySelector(".del-btn").addEventListener("click",function(){
-voices=voices.filter(function(x){return x.id!==item.id});
+var del=d.querySelector(".del-btn");
+if(del)del.addEventListener("click",function(){
+voices=voices.filter(function(x){return x.id!==item.localId});
 store.set("yangyang_voices_v1",voices);renderVoices();toast("这条语音删掉啦");
 });
 wall.appendChild(d);
@@ -1494,7 +1505,7 @@ setVoiceStatus("正在录音…说吧：阳阳，生日快乐！（0 秒）");
 clearInterval(recTimer);
 recTimer=setInterval(function(){
 var secs=Math.round((Date.now()-recStarted)/1000);
-if(secs>=30){if(recorder&&recorder.state==="recording")recorder.stop();return}
+if(secs>=60){if(recorder&&recorder.state==="recording")recorder.stop();return}
 setVoiceStatus("正在录音…说吧：阳阳，生日快乐！（"+secs+" 秒）");
 },500);
 }).catch(function(){
@@ -1510,18 +1521,19 @@ setVoiceStatus("好，重新录，准备好就点红色按钮");
 $("#voiceSend").addEventListener("click",function(){
 if(!pendingVoice){toast("先录一句再送出吧");return}
 var who=requireWho("secIdentity");if(!who)return;
-var item={id:Date.now()+"-"+Math.random().toString(36).slice(2,7),who:who,time:Date.now(),dur:pendingVoice.dur,data:pendingVoice.data};
-voices.push(item);
-if(!store.set("yangyang_voices_v1",voices)){
-voices.pop();
-setVoiceStatus("这条录音太长，这台手机存不下啦。删掉一条旧语音，或者录短一点再送");
-toast("录音存不下，录短一点试试");
+if(pendingVoice.data.length>3000000){
+setVoiceStatus("这条录音太大了，同步不过去。录短一点（60 秒以内）再送出吧");
+toast("录音太大了，录短一点再送");
 return;
 }
+var item={id:Date.now()+"-"+Math.random().toString(36).slice(2,7),who:who,time:Date.now(),dur:pendingVoice.dur,data:pendingVoice.data,synced:false};
+voices.push(item);
+store.set("yangyang_voices_v1",voices);
 pendingVoice=null;$("#voicePreview").hidden=true;
-setVoiceStatus("送出啦！"+who+"的声音留在阳阳的贺卡里啦");
+setVoiceStatus("送出啦！"+who+"的声音留在阳阳的贺卡里啦，亲友都能听到");
 renderVoices();celebrate(1.4);blip("jump",5);
 toast(who+"的语音祝福送到啦");
+cloudPostVoice(item,false);
 setTimeout(function(){scrollToEl($("#voiceWall"))},350);
 });
 
@@ -1530,13 +1542,14 @@ var checkins=store.get("yangyang_checkins_v1",[]);
 if(!Array.isArray(checkins))checkins=[];
 function renderCheckins(){
 var grid=$("#checkinGrid");grid.innerHTML="";
-checkins.forEach(function(item){
+var list=mergedCheckins();
+list.forEach(function(item){
 var d=document.createElement("div");d.className="checkin-item pop";
-d.innerHTML='<div class="disc font-disp">'+esc(String(item.who||"亲").charAt(0))+'</div><div class="nm font-disp">'+esc(item.who)+'</div><div class="tm">'+esc(fmtTime(item.time))+'</div>';
+d.innerHTML='<div class="disc font-disp">'+esc(String(item.who||"亲").charAt(0))+'</div><div class="nm font-disp">'+esc(item.who)+'</div><div class="tm">'+esc(fmtTime(item.time))+(item.pending?" · 待同步":"")+'</div>';
 grid.appendChild(d);
 });
-$("#checkinEmpty").hidden=checkins.length>0;
-$("#checkinSub").textContent=checkins.length?("已经有 "+checkins.length+" 位亲友来陪阳阳过周岁啦"):"来陪阳阳过周岁的，都在这里留个名";
+$("#checkinEmpty").hidden=list.length>0;
+$("#checkinSub").textContent=list.length?("已经有 "+list.length+" 位亲友来陪阳阳过周岁啦"):"来陪阳阳过周岁的，都在这里留个名";
 }
 renderCheckins();
 $("#checkinBtn").addEventListener("click",function(){
@@ -1544,16 +1557,186 @@ var who=requireWho("secIdentity");if(!who)return;
 var existing=null;
 checkins.forEach(function(x){if(x.who===who)existing=x});
 if(existing){
-existing.time=Date.now();
+existing.time=Date.now();existing.synced=false;
 store.set("yangyang_checkins_v1",checkins);renderCheckins();
 toast(who+"已经签到啦，阳阳记得你");
-launchFireworks(.7);return;
+launchFireworks(.7);cloudPostCheckin(existing,false);return;
 }
-checkins.push({who:who,time:Date.now()});
+var checkinItem={who:who,time:Date.now(),synced:false};
+checkins.push(checkinItem);
 store.set("yangyang_checkins_v1",checkins);renderCheckins();
 celebrate(1.3);blip("jump",5);
 toast("签到成功！欢迎"+who+"来陪阳阳过周岁");
+cloudPostCheckin(checkinItem,false);
 });
+
+
+/* ---------- cloud sync (Supabase REST, XHR, failure never blocks the card) ---------- */
+var CLOUD_URL="https://btqryourgtcecahtuqib.supabase.co";
+var CLOUD_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0cXJ5b3VyZ3RjZWNhaHR1cWliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3NDIzMzEsImV4cCI6MjExNDMxODMzMX0.JhSZAWUwtzPd-yQBeY7aGPSpjHTTqwkDJq2E0Ye_1cA";
+var cloudBlessings=[],cloudVoices=[],cloudCheckins=[];
+var cloudLoaded=false,cloudBusy={};
+function cloudTime(row){
+var s=row?row.stamp:null;
+if(typeof s==="number"&&s>0)return s<10000000000?s*1000:s;
+if(typeof s==="string"&&s){var n=Number(s);if(n>0)return n<10000000000?n*1000:n;var d=Date.parse(s);if(d)return d}
+var c=row?Date.parse(row.created_at):NaN;
+return c||Date.now();
+}
+function cloudReq(method,path,body,cb){
+try{
+var xhr=new XMLHttpRequest();
+xhr.open(method,CLOUD_URL+"/rest/v1/"+path,true);
+xhr.setRequestHeader("apikey",CLOUD_KEY);
+xhr.setRequestHeader("Authorization","Bearer "+CLOUD_KEY);
+if(body){xhr.setRequestHeader("Content-Type","application/json");xhr.setRequestHeader("Prefer","return=minimal")}
+xhr.timeout=15000;
+var done=false;
+function finish(ok,data){if(done)return;done=true;cb(ok,data)}
+xhr.onreadystatechange=function(){
+if(xhr.readyState!==4)return;
+if(xhr.status>=200&&xhr.status<300){
+var data=null;
+if(xhr.responseText){try{data=JSON.parse(xhr.responseText)}catch(e){}}
+finish(true,data);
+}else finish(false,null);
+};
+xhr.onerror=function(){finish(false,null)};
+xhr.ontimeout=function(){finish(false,null)};
+xhr.send(body?JSON.stringify(body):null);
+}catch(e){cb(false,null)}
+}
+function setCloudStatus(msg){var el=$("#cloudStatus");if(el)el.textContent=msg}
+function mergedBlessings(){
+var used={},out=[],cloud=cloudBlessings||[];
+cloud.forEach(function(c){out.push({who:c.who,text:c.text,time:c.time})});
+blessings.forEach(function(l){
+if(l.synced)return;
+var matched=false;
+for(var i=0;i<cloud.length;i++){
+var c=cloud[i];
+if(!used[i]&&c.who===l.who&&c.text===l.text&&Math.abs(c.time-l.time)<600000){used[i]=1;matched=true;break}
+}
+if(!matched)out.push({who:l.who,text:l.text,time:l.time,pending:true,localId:l.id});
+});
+out.sort(function(a,b){return b.time-a.time});
+return out;
+}
+function mergedVoices(){
+var used={},out=[],cloud=cloudVoices||[];
+cloud.forEach(function(c){out.push({who:c.who,data:c.data,time:c.time})});
+voices.forEach(function(l){
+if(l.synced)return;
+var matched=false;
+for(var i=0;i<cloud.length;i++){
+var c=cloud[i];
+if(!used[i]&&c.who===l.who&&c.data===l.data){used[i]=1;matched=true;break}
+}
+if(!matched)out.push({who:l.who,data:l.data,time:l.time,pending:true,localId:l.id});
+});
+out.sort(function(a,b){return b.time-a.time});
+return out;
+}
+function mergedCheckins(){
+var map={},order=[];
+function put(who,time,pending){
+if(!who)return;
+if(!map[who]){map[who]={who:who,time:time,pending:pending};order.push(who)}
+else if(time>=map[who].time){map[who].time=time;map[who].pending=pending}
+}
+(cloudCheckins||[]).slice().reverse().forEach(function(c){put(c.who,c.time,false)});
+checkins.forEach(function(l){if(!l.synced)put(l.who,l.time,true)});
+var out=order.map(function(w){return map[w]});
+out.sort(function(a,b){return a.time-b.time});
+return out;
+}
+function fetchCloudBlessings(cb){
+cloudReq("GET","blessings?select=name,text,created_at&order=created_at.desc&limit=50",null,function(ok,data){
+if(ok&&data&&data.length!==undefined){
+cloudBlessings=data.map(function(r){return{who:r.name||"亲友",text:r.text||"",time:cloudTime(r)}});
+cloudLoaded=true;
+setCloudStatus("已同步 · 亲友看到的是同一面祝福墙");
+renderBlessings();
+}else if(!cloudLoaded){
+setCloudStatus("网络不太好，先显示这台手机上的祝福，稍后会自动同步");
+}
+if(cb)cb(ok);
+});
+}
+function fetchCloudVoices(cb){
+cloudReq("GET","voices?select=name,audio,created_at&order=created_at.desc&limit=50",null,function(ok,data){
+if(ok&&data&&data.length!==undefined){
+cloudVoices=data.filter(function(r){return r.audio}).map(function(r){return{who:r.name||"亲友",data:r.audio,time:cloudTime(r)}});
+renderVoices();
+}
+if(cb)cb(ok);
+});
+}
+function fetchCloudCheckins(cb){
+cloudReq("GET","checkins?select=name,stamp,created_at&order=created_at.desc&limit=50",null,function(ok,data){
+if(ok&&data&&data.length!==undefined){
+cloudCheckins=data.map(function(r){return{who:r.name||"亲友",time:cloudTime(r)}});
+renderCheckins();
+}
+if(cb)cb(ok);
+});
+}
+function fetchCloudAll(){
+fetchCloudBlessings();fetchCloudCheckins();fetchCloudVoices();
+}
+function cloudFailToast(quiet){
+if(!quiet)toast("网络不太好，已先存在这台手机，稍后会自动同步给亲友");
+}
+function cloudPostBlessing(item,quiet){
+if(cloudBusy["b"+item.id])return;
+cloudBusy["b"+item.id]=1;
+cloudReq("POST","blessings",{name:item.who,text:item.text},function(ok){
+delete cloudBusy["b"+item.id];
+if(ok){item.synced=true;store.set("yangyang_blessings_v1",blessings);fetchCloudBlessings()}
+else{renderBlessings();cloudFailToast(quiet)}
+});
+}
+function cloudPostVoice(item,quiet){
+if(cloudBusy["v"+item.id])return;
+cloudBusy["v"+item.id]=1;
+cloudReq("POST","voices",{name:item.who,audio:item.data},function(ok){
+delete cloudBusy["v"+item.id];
+if(ok){item.synced=true;store.set("yangyang_voices_v1",voices);fetchCloudVoices()}
+else{renderVoices();cloudFailToast(quiet)}
+});
+}
+function cloudPostCheckin(item,quiet){
+var key="c"+item.who;
+if(cloudBusy[key])return;
+cloudBusy[key]=1;
+cloudReq("POST","checkins",{name:item.who,stamp:item.time},function(ok){
+if(ok){delete cloudBusy[key];item.synced=true;store.set("yangyang_checkins_v1",checkins);fetchCloudCheckins();return}
+cloudReq("POST","checkins",{name:item.who},function(ok2){
+delete cloudBusy[key];
+if(ok2){item.synced=true;store.set("yangyang_checkins_v1",checkins);fetchCloudCheckins()}
+else{renderCheckins();cloudFailToast(quiet)}
+});
+});
+}
+function retryPendingCloud(){
+blessings.forEach(function(l){if(!l.synced)cloudPostBlessing(l,true)});
+voices.forEach(function(l){if(!l.synced)cloudPostVoice(l,true)});
+checkins.forEach(function(l){if(!l.synced)cloudPostCheckin(l,true)});
+}
+/* load shared walls after first paint; keep them fresh while the page is open */
+setTimeout(function(){fetchCloudAll();setTimeout(retryPendingCloud,2500)},600);
+var lastCloudRefresh=Date.now();
+document.addEventListener("visibilitychange",function(){
+if(document.hidden)return;
+if(Date.now()-lastCloudRefresh<20000)return;
+lastCloudRefresh=Date.now();
+fetchCloudAll();retryPendingCloud();
+});
+setInterval(function(){
+if(document.hidden)return;
+lastCloudRefresh=Date.now();
+fetchCloudBlessings();fetchCloudCheckins();retryPendingCloud();
+},45000);
 
 /* clear filled data (identity / blessings / voices / check-ins) */
 function clearFilledData(){
@@ -1567,7 +1750,8 @@ $("#voicePreview").hidden=true;
 $("#voiceAudio").removeAttribute("src");
 setVoiceStatus("准备好就点按钮，对着手机说吧");
 reflectIdentity();renderBlessings();renderVoices();renderCheckins();
-toast("填写数据已清理，称呼、祝福、语音、签到都清掉啦");
+toast("本机数据已清理，云端祝福墙还在，大家的祝福不会丢");
+fetchCloudAll();
 }
 var clearArmTimer=null;
 $("#clearDataBtn").addEventListener("click",function(){
@@ -1583,7 +1767,7 @@ clearTimeout(clearArmTimer);
 btn.dataset.armed="";btn.textContent="清理填写数据";
 clearFilledData();
 });
-if(clearedOnLoad)setTimeout(function(){toast("填写数据已清理，称呼、祝福、语音、签到都清掉啦")},600);
+if(clearedOnLoad)setTimeout(function(){toast("本机数据已清理，云端祝福墙还在")},600);
 
 /* visibility gating removed: timers check document.hidden only (WeChat-safe) */
 
